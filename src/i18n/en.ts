@@ -1,10 +1,16 @@
 import type { TranslationDict } from './types'
+import { catalogEn } from './catalog-en'
 import { eventsEn } from './events-en'
+import { platformEn } from './platform-en'
 import { servicePagesEn } from './service-pages-en'
+import { trainingPageEn } from './training-page-en'
 
 export const en: TranslationDict = {
   ...servicePagesEn,
+  ...trainingPageEn,
   ...eventsEn,
+  ...catalogEn,
+  ...platformEn,
 
   // Nav
   'nav.about': 'About Us',
@@ -26,7 +32,322 @@ export const en: TranslationDict = {
   'nav.lang.ar': 'العربية',
   'nav.lang.switch': 'Switch language',
 
-  // Hero
+  // Hero (production 3-slide)
+  'hero.carousel.aria': 'Featured messages',
+  'hero.carousel.tabs': 'Hero slides',
+  'hero.carousel.slide': 'Slide {n} of {total}',
+  'hero.hud.boardTitle': 'Enterprise Intelligence',
+  'hero.hud.board.1': 'Private AI',
+  'hero.hud.board.2': 'AI Agents',
+  'hero.hud.board.3': 'Business Systems',
+  'hero.slide.network.tab': 'PRIVATE AI',
+  'hero.slide.network.live': 'Live · PRIVATE AI',
+  'hero.slide.network.title.1': 'Private AI.',
+  'hero.slide.network.title.2': 'Built for Your Enterprise.',
+  'hero.slide.network.lead':
+    'Enterprise AI designed around your data, infrastructure and business priorities, with greater control over how intelligence operates.',
+  'hero.slide.network.ctaPrimary': 'Explore Private AI',
+  'hero.slide.network.ctaSecondary': 'Book a Consultation',
+  'hero.slide.network.float.a': 'Private AI',
+  'hero.slide.network.float.b': 'Private Models',
+  'hero.slide.network.float.c': 'Enterprise Dashboards',
+  'hero.slide.ops.tab': 'DATA CONTROL',
+  'hero.slide.ops.live': 'Live · DATA CONTROL',
+  'hero.slide.ops.title.1': 'Your Intelligence.',
+  'hero.slide.ops.title.2': 'Within Your Control.',
+  'hero.slide.ops.lead':
+    'Deploy private AI in Saudi-hosted or organisation-controlled environments, with security, access and governance designed around your requirements.',
+  'hero.slide.ops.ctaPrimary': 'Discover Deployment Options',
+  'hero.slide.ops.ctaSecondary': 'Talk to Our Team',
+  'hero.slide.ops.float.a': 'Saudi Hosted',
+  'hero.slide.ops.float.b': 'Governance',
+  'hero.slide.ops.float.c': 'Human Control',
+  'hero.slide.people.tab': 'SAUDI WORKFORCE',
+  'hero.slide.people.live': 'Live · SAUDI WORKFORCE',
+  'hero.slide.people.title.1': 'Empowering Saudi Teams',
+  'hero.slide.people.title.2': 'with Enterprise AI.',
+  'hero.slide.people.lead':
+    'Bring private AI, intelligent agents and business knowledge together to support your people and shape a more capable organisation.',
+  'hero.slide.people.ctaPrimary': 'Explore Our Approach',
+  'hero.slide.people.ctaSecondary': 'Book a Consultation',
+  'hero.slide.people.float.a': 'Saudi Teams',
+  'hero.slide.people.float.b': 'Enterprise Knowledge',
+  'hero.slide.people.float.c': 'Human Control',
+  'hero.facts.1': 'Global AI Group, Australian-founded',
+
+  // Capabilities
+  'hp.cap.eyebrow':
+    'DISCOVER WHAT\'S POSSIBLE',
+  'hp.cap.title':
+    'Your Business Holds More Potential Than You Think.',
+  'hp.cap.subtitle':
+    'The knowledge and experience you\'ve built over the years can become a real competitive advantage. Enterprise AI helps you put it to work.',
+  'hp.cap.primary.cta': 'Discover Our Private AI Platform',
+  'hp.cap.aria':
+    'Your business potential',
+  'hp.cap.videoAlt': 'Private AI particle wave animation',
+  'hp.cap.knowledge.title':
+    'Your Knowledge',
+  'hp.cap.knowledge.body':
+    'A valuable asset, ready to be used better.',
+  'hp.cap.people.title':
+    'Your People',
+  'hp.cap.people.body':
+    'Able to achieve more with the right support.',
+  'hp.cap.future.title':
+    'Your Future',
+  'hp.cap.future.body':
+    'New possibilities built on the business you already have.',
+
+  // Platform
+  'hp.platform.eyebrow':
+    'PRIVATE AI. NEW POSSIBILITIES.',
+  'hp.platform.title':
+    'Imagine Intelligence That Understands Your Business.',
+  'hp.platform.subtitle':
+    'Not another generic tool. Private AI designed around your knowledge, priorities and goals.',
+  'hp.platform.aria':
+    'Private AI highlights',
+  'hp.platform.stepLabel': 'Stage {n}',
+  'hp.platform.viz.knowledge': 'Enterprise Knowledge',
+  'hp.platform.viz.llm': 'Private LLM',
+  'hp.platform.viz.agents': 'AI Agents',
+  'hp.platform.viz.outputs': 'Business Outputs',
+  'hp.platform.viz.perimeter': 'Controlled AI environment',
+  'hp.platform.viz.approval': 'Human approval',
+  'hp.platform.1.title':
+    'Connected to Your Business',
+  'hp.platform.1.body':
+    'Brings your authorised knowledge and systems together.',
+  'hp.platform.2.title':
+    'Private by Design',
+  'hp.platform.2.body':
+    'Deployment and access controls tailored to your organisation.',
+  'hp.platform.3.title':
+    'Built to Evolve',
+  'hp.platform.3.body':
+    'A foundation that grows with your business.',
+  'hp.platform.4.title':
+    'Alongside Your People',
+  'hp.platform.4.body':
+    'Supports your teams and helps reveal new opportunities.',
+  'hp.platform.oversight.title': 'Human oversight',
+  'hp.platform.oversight.body':
+    'Start small and extend across teams, with your people in control.',
+  'hp.platform.note': 'Our platform is built in-house, not layered on third-party ERP or AI vendors.',
+
+  // Deployment
+  'hp.deploy.eyebrow':
+    'CONTROL THE POSSIBILITIES',
+  'hp.deploy.title':
+    'Powerful Intelligence. On Your Terms.',
+  'hp.deploy.subtitle':
+    'Enterprise AI shouldn\'t mean giving up control. Choose a private environment that fits your infrastructure and security priorities.',
+  'hp.deploy.aria': 'Private AI deployment options',
+  'hp.deploy.spectrum.start': 'Faster to start',
+  'hp.deploy.spectrum.end': 'Maximum isolation',
+  'hp.deploy.fit': 'Best for',
+  'hp.deploy.opt.saudi.title': 'Saudi-Hosted Private AI',
+  'hp.deploy.opt.saudi.body': 'Private AI deployed within suitable Saudi-based hosting environments.',
+  'hp.deploy.opt.saudi.fit': 'Organisations preferring Kingdom-based hosting.',
+  'hp.deploy.opt.saudi.imageAlt':
+    'Saudi-hosted private AI data centre with blue network pathways and a KSA indicator',
+  'hp.deploy.opt.onprem.title': 'On-Premise AI',
+  'hp.deploy.opt.onprem.body': "Deploy private AI infrastructure within your organisation's own environment.",
+  'hp.deploy.opt.onprem.fit': 'Organisations requiring direct infrastructure control.',
+  'hp.deploy.opt.onprem.imageAlt':
+    'On-premise private AI server infrastructure inside a controlled private network',
+  'hp.deploy.opt.cloud.title': 'Private Cloud',
+  'hp.deploy.opt.cloud.body':
+    'Operate private AI within a dedicated cloud environment with configurable enterprise access controls.',
+  'hp.deploy.opt.cloud.fit': 'Organisations seeking flexible private infrastructure.',
+  'hp.deploy.opt.cloud.imageAlt':
+    'Private cloud infrastructure with interconnected compute nodes and data connections',
+  'hp.deploy.opt.air.title': 'Air-Gapped AI',
+  'hp.deploy.opt.air.body':
+    'Deploy AI in an isolated environment designed to restrict external connectivity.',
+  'hp.deploy.opt.air.fit': 'Organisations with stringent network isolation requirements.',
+  'hp.deploy.opt.air.imageAlt':
+    'Air-gapped private AI infrastructure enclosed by a protective isolation boundary',
+  'hp.deploy.control.1.title':
+    'Control',
+  'hp.deploy.control.1.body':
+    'Choose the right environment for your AI.',
+  'hp.deploy.control.2.title':
+    'Confidence',
+  'hp.deploy.control.2.body':
+    'Define who accesses information and how decisions are supervised.',
+  'hp.deploy.control.3.title':
+    'Flexibility',
+  'hp.deploy.control.3.body':
+    'Pick the options that suit your organisation.',
+  'hp.deploy.cta': 'Discuss Your Deployment',
+  'hp.deploy.viz.compute': 'Private AI compute',
+  'hp.deploy.viz.llm': 'Private LLM layer',
+  'hp.deploy.viz.systems': 'Business systems',
+  'hp.deploy.viz.saudi.perimeter': 'Saudi-hosted perimeter',
+  'hp.deploy.viz.saudi.access': 'KSA',
+  'hp.deploy.viz.onprem.perimeter': 'Organisation perimeter',
+  'hp.deploy.viz.onprem.access': 'LAN',
+  'hp.deploy.viz.cloud.perimeter': 'Dedicated private cloud',
+  'hp.deploy.viz.cloud.access': 'VPC',
+  'hp.deploy.viz.air.perimeter': 'Isolated air-gap',
+  'hp.deploy.viz.air.access': 'OFF',
+
+  // In action
+  'hp.action.eyebrow':
+    'ENTERPRISE AI IN ACTION',
+  'hp.action.title':
+    'Think Beyond Automation. Imagine What\'s Next.',
+  'hp.action.subtitle':
+    'Every organisation has slow processes, hard-to-find information and overlooked opportunities. Here\'s a better way to approach them.',
+  'hp.action.aria':
+    'Enterprise AI opportunities',
+  'hp.action.learn': 'Explore this capability',
+  'hp.action.knowledge.title':
+    'Knowledge That Works Harder',
+  'hp.action.knowledge.summary':
+    'Help teams find information fast, without searching across documents and systems.',
+  'hp.action.knowledge.p1':
+    'Answers from approved knowledge',
+  'hp.action.knowledge.p2':
+    'Runs in your private environment',
+  'hp.action.knowledge.p3':
+    'Sensitive cases go to your people',
+  'hp.action.documents.title':
+    'New Possibilities Across Teams',
+  'hp.action.documents.summary':
+    'Extend useful AI capabilities to other departments as you grow.',
+  'hp.action.documents.p1':
+    'Start with one team',
+  'hp.action.documents.p2':
+    'Extend to other departments',
+  'hp.action.documents.p3':
+    'Oversight stays with your people',
+  'hp.action.closing':
+    'The real question isn\'t what AI can do. It\'s what your business could do with it.',
+  'hp.action.dashboard.title':
+    'Decisions with Better Context',
+  'hp.action.dashboard.summary':
+    'Make business information easier to understand and act on.',
+  'hp.action.dashboard.p1':
+    'Operational views in one place',
+  'hp.action.dashboard.p2':
+    'Answers from approved sources',
+  'hp.action.dashboard.p3':
+    'Recommendations for decision-makers',
+  'hp.action.automation.title':
+    'Operations with Greater Momentum',
+  'hp.action.automation.summary':
+    'Support routine processes with intelligent tools while people stay in control.',
+  'hp.action.automation.p1':
+    'Routine steps handled by agents',
+  'hp.action.automation.p2':
+    'Approvals stay with your people',
+  'hp.action.automation.p3':
+    'Clear process records',
+
+  // Industries
+  'hp.industries.eyebrow':
+    'INDUSTRY OPPORTUNITIES',
+  'hp.industries.title':
+    'Different Industries. Extraordinary Possibilities.',
+  'hp.industries.subtitle':
+    'Every industry has its own challenges. Enterprise intelligence works best when shaped around them.',
+  'hp.industries.aria': 'Saudi industries',
+  'hp.industries.visit': 'Visit the {title} site',
+  'hp.industries.cta': 'Learn more',
+  'hp.industries.construction.title': 'Construction & Infrastructure',
+  'hp.industries.logistics.title':
+    'Logistics & Supply Chain',
+  'hp.industries.healthcare.title':
+    'Healthcare & Life Sciences',
+  'hp.industries.manufacturing.title':
+    'Manufacturing & Industrial Operations',
+  'hp.industries.retail.title': 'Retail & Ecommerce',
+  'hp.industries.professional.title': 'Finance & Professional Services',
+  'hp.industries.construction.apps':
+    'Manage project knowledge, procurement and complex operations.',
+  'hp.industries.logistics.apps':
+    'Improve information flow, coordination and visibility.',
+  'hp.industries.healthcare.apps':
+    'Controlled AI for administrative knowledge and documentation.',
+  'hp.industries.manufacturing.apps':
+    'Connect operational knowledge, processes and business insight.',
+  'hp.industries.retail.apps':
+    'Connect product, customer and supplier knowledge.',
+  'hp.industries.professional.apps':
+    'Make documents, reports and business information easier to use.',
+  'hp.industries.closing':
+    'Different challenges. One shared opportunity: a smarter way forward.',
+
+  // Vision 2030
+  'hp.vision2030.badge': 'Saudi Vision 2030',
+  'hp.vision2030.titleBefore': 'Built for',
+  'hp.vision2030.titleAccent': 'Saudi Vision 2030',
+  'hp.vision2030.subtitle':
+    "We help Saudi organisations adopt private AI, intelligent agents and connected systems aligned with the Kingdom's digital transformation goals.",
+  'hp.vision2030.cta': 'Book Free Consultation',
+  'hp.vision2030.imageAlt':
+    'Saudi professionals against the Riyadh skyline, representing Vision 2030 digital transformation',
+  'hp.vision2030.ksa': 'Kingdom of Saudi Arabia',
+  'hp.vision2030.economy.title': 'Thriving Economy',
+  'hp.vision2030.economy.body':
+    'Private AI platforms, agents and automation that improve productivity and growth.',
+  'hp.vision2030.society.title': 'Vibrant Society',
+  'hp.vision2030.society.body':
+    'Bilingual Arabic and English AI for knowledge, workforce and customer experiences.',
+  'hp.vision2030.nation.title': 'Ambitious Nation',
+  'hp.vision2030.nation.body':
+    'Saudi-hosted, on-premise and air-gapped options for secure enterprise digitisation.',
+
+  // Why — Saudi Enterprise Delivery
+  'hp.why.eyebrow':
+    'YOUR PARTNER IN WHAT COMES NEXT',
+  'hp.why.title': 'Australian Technology Experience. Saudi-Focused Delivery.',
+  'hp.why.titleBefore': 'Australian Technology Experience.',
+  'hp.why.titleAccent': 'Saudi-Focused Delivery.',
+  'hp.why.subtitle':
+    'Gulf AI Systems combines international experience with a focus on Saudi businesses, their people and their goals.',
+  'hp.why.cta': 'Book a Consultation',
+  'hp.why.imageAlt':
+    'Saudi professionals against the Riyadh skyline, representing Gulf AI Systems enterprise delivery in the Kingdom',
+  'hp.why.brand': 'Gulf AI Systems · Saudi Enterprise Delivery',
+  'hp.why.location': 'Riyadh, Kingdom of Saudi Arabia',
+  'hp.why.ksa': 'Kingdom of Saudi Arabia',
+  'hp.why.saudi.title':
+    'Saudi-Focused Approach',
+  'hp.why.saudi.body':
+    'Solutions shaped around local business priorities.',
+  'hp.why.expertise.title':
+    'Technology Expertise',
+  'hp.why.expertise.body':
+    'Enterprise AI and business technology experience.',
+  'hp.why.people.title':
+    'People at the Centre',
+  'hp.why.people.body':
+    'Intelligence that supports teams and preserves human judgement.',
+  'hp.approach.eyebrow':
+    'YOUR AI JOURNEY',
+  'hp.approach.closing':
+    'Start with what matters today. Make room for what\'s next.',
+
+  // Final CTA
+  'hp.final.eyebrow':
+    'THE FUTURE IS CLOSER THAN YOU THINK',
+  'hp.final.title':
+    'What If Your Business Could Do More Than You Imagine?',
+  'hp.final.body':
+    'Your knowledge, your people and your ambitions, supported by intelligence built around your enterprise.',
+  'hp.final.closing':
+    'Your next advantage could begin with a conversation.',
+  'hp.final.cta': 'Book an Enterprise AI Consultation',
+  'hp.final.secondary': 'Explore Private AI',
+  'hp.final.contact': 'Or contact us directly',
+  'hp.final.whatsapp': 'WhatsApp',
+  'hp.final.email': 'Email',
+  'hp.final.location': 'Riyadh, Kingdom of Saudi Arabia',
+
   'hero.slide1.tab': 'TRUSTED PARTNER',
   'hero.slide1.line1': 'Enterprise AI Solutions',
   'hero.slide1.line2': 'for Saudi Businesses',
@@ -44,30 +365,38 @@ export const en: TranslationDict = {
   'home.meta.description':
     'Enterprise AI, private agents, ERP and automation solutions for Saudi businesses. Improve operations with Gulf AI Systems.',
 
-  // Proof
-  // Proof strip — static value cards (not stats)
-  'proof.1.value': '100%',
-  'proof.1.label': 'Customer Focus',
-  'proof.2.value': '24/7',
-  'proof.2.label': 'AI Availability',
-  'proof.3.value': 'AI + Human',
-  'proof.3.label': 'Better Decisions',
-  'proof.4.value': 'Secure',
-  'proof.4.label': 'Enterprise Ready',
+  // Proof strip — capability labels only (no unverified statistics)
+  'proof.aria': 'Gulf AI Systems strengths',
+  'proof.1.value': 'Private',
+  'proof.1.label': 'Private AI Platforms',
+  'proof.2.value': 'Expert',
+  'proof.2.label': 'Enterprise AI Experience',
+  'proof.3.value': 'Custom',
+  'proof.3.label': 'Tailored AI Development',
+  'proof.4.value': 'Governed',
+  'proof.4.label': 'Human Oversight Built In',
 
   // About intro (home)
   'aboutIntro.imageAlt': 'Gulf AI Systems and Global AI Group team collaborating',
-  'aboutIntro.eyebrow': 'About us',
-  'aboutIntro.title': 'An Australian AI Company Operating in Saudi Arabia',
+  'aboutIntro.insetAlt': 'Gulf AI Systems leaders together at a business event',
+  'aboutIntro.badge': 'Global AI Group · Australia & Saudi Arabia',
+  'aboutIntro.eyebrow':
+    'WHO WE ARE',
+  'aboutIntro.title':
+    'Building the Next Chapter of Enterprise AI in Saudi Arabia.',
   'aboutIntro.body':
-    'Gulf AI Systems is part of Global AI Group, an Australian founded technology company delivering secure AI, intelligent automation, private AI infrastructure, and enterprise software solutions for organisations in Saudi Arabia.',
+    'Gulf AI Systems brings the experience of Australia-based Global AI Group to Saudi Arabia, helping organisations adopt private AI and enterprise intelligence.',
+  'aboutIntro.body2':
+    'We combine technology expertise with business understanding to build solutions around the people who use them.',
+  'aboutIntro.closing':
+    'Helping Saudi businesses discover what\'s possible when enterprise knowledge meets intelligence.',
   'aboutIntro.value1.title': 'Secure AI',
   'aboutIntro.value1.desc': 'Privacy and control by design',
   'aboutIntro.value2.title': 'Arabic & English',
   'aboutIntro.value2.desc': 'Bilingual enterprise delivery',
   'aboutIntro.value3.title': 'Customer Success',
   'aboutIntro.value3.desc': 'Long term partnership and support',
-  'aboutIntro.cta': 'Discover Our Story',
+  'aboutIntro.cta': 'Discover Our Company',
 
   // Industries section
   'industries.title': 'AI Solutions for Every Saudi Industry',
@@ -76,7 +405,7 @@ export const en: TranslationDict = {
   'industries.learnMore': 'Learn more',
   'industries.comingSoon': 'Coming soon',
   'industries.imageAlt': '{title} solutions in Saudi Arabia',
-  'industries.construction.title': 'Construction',
+  'industries.construction.title': 'Construction & Infrastructure',
   'industries.construction.description':
     'AI Training, RFQ automation, procurement, ZATCA finance, and AI agents built for contractors, developers, and suppliers.',
   'industries.logistics.title': 'Logistics & Freight Forwarding',
@@ -91,9 +420,9 @@ export const en: TranslationDict = {
   'industries.retail.title': 'Retail & Ecommerce',
   'industries.retail.description':
     'Copilot for marketing content, sales analytics, inventory reporting, and supplier coordination.',
-  'industries.professional.title': 'Professional Services',
+  'industries.professional.title': 'Finance & Professional Services',
   'industries.professional.description':
-    'Copilot for proposals, client reports, financial analysis, and pitch decks, for consultancies, law firms, and agencies.',
+    'Document intelligence, reporting, approvals and enterprise knowledge for consultancies, finance and agencies.',
 
   // Services
   'services.title': 'What We Offer',
@@ -125,26 +454,28 @@ export const en: TranslationDict = {
   'services.ops.p4': 'ZATCA e invoicing',
 
   // Approach
-  'approach.badge': 'Land & Expand',
-  'approach.title': 'Start Small. Win Fast. Expand Boldly.',
+  'approach.badge': 'Our Approach',
+  'approach.title':
+    'A Smarter Beginning. A Bigger Future.',
   'approach.subtitle':
-    'Our land and expand model means you see value in 30 days, not 12 months. Prove AI works for your team, then scale at your pace.',
-  'approach.1.timing': 'Week 1 to 4',
-  'approach.1.title': 'AI Training',
+    'Meaningful transformation often starts with one business challenge. From there, it grows.',
+  'approach.1.timing': 'Stage 01',
+  'approach.1.title': 'Discover',
   'approach.1.description':
-    'Quick productivity wins through practical AI skills, including Microsoft Copilot, ChatGPT, and prompt engineering for daily work.',
-  'approach.2.timing': 'Week 4 to 8',
-  'approach.2.title': 'Adoption Deepens',
+    'Find where enterprise AI can make a difference.',
+  'approach.2.timing': 'Stage 02',
+  'approach.2.title': 'Design',
   'approach.2.description':
-    'Habits form. Teams start hitting walls ("Copilot can\'t do X"), which is exactly where AI agents come in.',
-  'approach.3.timing': 'Month 3 to 6',
-  'approach.3.title': 'Private AI Agents',
+    'Shape an approach around your priorities.',
+  'approach.3.timing': 'Stage 03',
+  'approach.3.title':
+    'Prove',
   'approach.3.description':
-    'We deploy WhatsApp agents, document extraction, and custom workflow agents that run 24/7 on your data.',
-  'approach.4.timing': 'Month 6+',
-  'approach.4.title': 'Full Operations Platform',
+    'Test the value of a focused implementation.',
+  'approach.4.timing': 'Stage 04',
+  'approach.4.title': 'Expand',
   'approach.4.description':
-    'ERP, procurement, ZATCA finance: your entire operation on one AI powered platform built for Saudi business.',
+    'Build on what works as your business evolves.',
 
   // Problem
   'problem.title': 'The Real Cost of Staying Manual',
@@ -476,6 +807,7 @@ export const en: TranslationDict = {
   'about.role.ops': 'Director Operations',
   'about.role.cro': 'Chief Relationship Officer',
   'about.role.aiConsultant': 'Artificial Intelligence Consultant',
+  'about.role.gm': 'General Manager',
   'about.role.markets': 'Markets & transformation',
   'about.role.ml': 'AI & machine learning',
   'about.role.strategy': 'Strategy & markets',

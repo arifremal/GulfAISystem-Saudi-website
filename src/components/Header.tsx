@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown } from 'lucide-react'
+import { AGENTS_HUB_PATH, agentItems } from '../data/agents'
 import { industries, servicePages, services } from '../data/content'
+import { SOLUTIONS_HUB_PATH, solutionItems } from '../data/solutions'
 import { useLanguage } from '../i18n'
 import { Icon } from './Icon'
 
@@ -88,12 +90,34 @@ export function Header({ overlay = false }: HeaderProps) {
         })),
       },
       {
+        label: t('nav.solutions'),
+        href: SOLUTIONS_HUB_PATH,
+        children: solutionItems.map((item) => ({
+          label: t(`solutionsHub.item.${item.id}.title`),
+          href: item.path,
+        })),
+      },
+      {
+        label: t('nav.agents'),
+        href: AGENTS_HUB_PATH,
+        children: agentItems.map((item) => ({
+          label: t(`agentsHub.item.${item.id}.title`),
+          href: item.path,
+        })),
+      },
+      {
         label: t('nav.services'),
         href: '/#services',
-        children: services.map((service) => ({
-          label: t(`services.${service.key}.title`),
-          href: servicePages[service.key].path,
-        })),
+        children: [
+          ...services.map((service) => ({
+            label: t(`services.${service.key}.title`),
+            href: servicePages[service.key].path,
+          })),
+          {
+            label: t('nav.platform'),
+            href: '/private-ai-platform',
+          },
+        ],
       },
       { label: t('nav.contact'), href: '/contact' },
     ],

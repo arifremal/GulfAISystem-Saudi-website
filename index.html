@@ -30,25 +30,6 @@
     <meta name="twitter:image" content="https://gulfaisystems.com.sa/og-image.jpg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.webp" type="image/webp" />
-    <!-- LCP preload only on homepage (avoids unused-preload warnings on other routes) -->
-    <script>
-      (function () {
-        var path = location.pathname.replace(/\/+$/, '') || '/'
-        if (path !== '/') return
-        var l = document.createElement('link')
-        l.rel = 'preload'
-        l.as = 'image'
-        l.href = '/assets/responsive/hero-slide-1-1280.webp'
-        l.type = 'image/webp'
-        l.setAttribute(
-          'imagesrcset',
-          '/assets/responsive/hero-slide-1-640.webp 640w, /assets/responsive/hero-slide-1-960.webp 960w, /assets/responsive/hero-slide-1-1280.webp 1280w, /assets/responsive/hero-slide-1-1920.webp 1920w',
-        )
-        l.setAttribute('imagesizes', '100vw')
-        l.fetchPriority = 'high'
-        document.head.appendChild(l)
-      })()
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Non-blocking font CSS; display=swap already set by Google Fonts URL -->
@@ -105,10 +86,13 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Defer third-party chat until after first paint / idle -->
+    <!-- Load chat after first paint so "Chat now" appears on desktop + mobile -->
     <script>
       (function () {
+        var armed = false
         function loadChatWidget() {
+          if (armed) return
+          armed = true
           if (document.getElementById('gulf-ai-chat-widget')) return
           var s = document.createElement('script')
           s.id = 'gulf-ai-chat-widget'
@@ -116,11 +100,14 @@
           s.async = true
           document.body.appendChild(s)
         }
+        ;['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+          window.addEventListener(ev, loadChatWidget, { once: true, passive: true })
+        })
         if ('requestIdleCallback' in window) {
-          requestIdleCallback(loadChatWidget, { timeout: 4000 })
+          requestIdleCallback(loadChatWidget, { timeout: 2500 })
         } else {
           window.addEventListener('load', function () {
-            setTimeout(loadChatWidget, 1500)
+            setTimeout(loadChatWidget, 1200)
           })
         }
       })()

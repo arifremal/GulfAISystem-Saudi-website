@@ -1,10 +1,16 @@
 import type { TranslationDict } from './types'
+import { catalogAr } from './catalog-ar'
 import { eventsAr } from './events-ar'
+import { platformAr } from './platform-ar'
 import { servicePagesAr } from './service-pages-ar'
+import { trainingPageAr } from './training-page-ar'
 
 export const ar: TranslationDict = {
   ...servicePagesAr,
+  ...trainingPageAr,
   ...eventsAr,
+  ...catalogAr,
+  ...platformAr,
 
   'nav.about': 'من نحن',
   'nav.industries': 'القطاعات',
@@ -25,6 +31,314 @@ export const ar: TranslationDict = {
   'nav.lang.ar': 'العربية',
   'nav.lang.switch': 'تغيير اللغة',
 
+  'hero.carousel.aria': 'رسائل مميزة',
+  'hero.carousel.tabs': 'شرائح البطل',
+  'hero.carousel.slide': 'الشريحة {n} من {total}',
+  'hero.hud.boardTitle': 'الذكاء المؤسسي',
+  'hero.hud.board.1': 'الذكاء الاصطناعي الخاص',
+  'hero.hud.board.2': 'وكلاء الذكاء الاصطناعي',
+  'hero.hud.board.3': 'أنظمة الأعمال',
+  'hero.slide.network.tab': 'الذكاء الاصطناعي الخاص',
+  'hero.slide.network.live': 'مباشر · الذكاء الاصطناعي الخاص',
+  'hero.slide.network.title.1': 'ذكاء اصطناعي خاص.',
+  'hero.slide.network.title.2': 'مبني لمؤسستكم.',
+  'hero.slide.network.lead':
+    'ذكاء اصطناعي للمؤسسات مصمم حول بياناتكم وبنيتكم التحتية وأولويات أعمالكم، مع تحكم أكبر في كيفية عمل الذكاء.',
+  'hero.slide.network.ctaPrimary': 'استكشفوا الذكاء الاصطناعي الخاص',
+  'hero.slide.network.ctaSecondary': 'احجزوا استشارة',
+  'hero.slide.network.float.a': 'الذكاء الاصطناعي الخاص',
+  'hero.slide.network.float.b': 'نماذج خاصة',
+  'hero.slide.network.float.c': 'لوحات المؤسسات',
+  'hero.slide.ops.tab': 'التحكم بالبيانات',
+  'hero.slide.ops.live': 'مباشر · التحكم بالبيانات',
+  'hero.slide.ops.title.1': 'ذكاؤكم.',
+  'hero.slide.ops.title.2': 'تحت سيطرتكم.',
+  'hero.slide.ops.lead':
+    'انشروا الذكاء الاصطناعي الخاص في بيئات مستضافة سعودياً أو تحت سيطرة منظمتكم، مع أمن ووصول وحوكمة مصممة حول متطلباتكم.',
+  'hero.slide.ops.ctaPrimary': 'اكتشفوا خيارات النشر',
+  'hero.slide.ops.ctaSecondary': 'تحدثوا مع فريقنا',
+  'hero.slide.ops.float.a': 'استضافة سعودية',
+  'hero.slide.ops.float.b': 'الحوكمة',
+  'hero.slide.ops.float.c': 'تحكم بشري',
+  'hero.slide.people.tab': 'القوى العاملة السعودية',
+  'hero.slide.people.live': 'مباشر · القوى العاملة السعودية',
+  'hero.slide.people.title.1': 'تمكين الفرق السعودية',
+  'hero.slide.people.title.2': 'بالذكاء الاصطناعي المؤسسي.',
+  'hero.slide.people.lead':
+    'اجمعوا بين الذكاء الاصطناعي الخاص والوكلاء الأذكياء ومعرفة الأعمال لدعم فرقكم وبناء منظمة أكثر قدرة.',
+  'hero.slide.people.ctaPrimary': 'استكشفوا نهجنا',
+  'hero.slide.people.ctaSecondary': 'احجزوا استشارة',
+  'hero.slide.people.float.a': 'فرق سعودية',
+  'hero.slide.people.float.b': 'معرفة المؤسسات',
+  'hero.slide.people.float.c': 'تحكم بشري',
+  'hero.facts.1': 'جلوبال إيه آي، تأسست في أستراليا',
+
+  'hp.cap.eyebrow':
+    'اكتشف ما هو ممكن',
+  'hp.cap.title':
+    'أعمالك تحمل إمكانات أكبر مما تتخيل.',
+  'hp.cap.subtitle':
+    'المعرفة والخبرة التي بنيتها عبر السنين يمكن أن تصبح ميزة تنافسية حقيقية. والذكاء الاصطناعي المؤسسي يساعدك على الاستفادة منها.',
+  'hp.cap.primary.cta': 'اكتشف منصة الذكاء الاصطناعي الخاص لدينا',
+  'hp.cap.aria':
+    'إمكانات أعمالك',
+  'hp.cap.videoAlt': 'رسوم متحركة لموجة جزيئات الذكاء الاصطناعي الخاص',
+  'hp.cap.knowledge.title':
+    'معرفتك',
+  'hp.cap.knowledge.body':
+    'أصل قيّم جاهز للاستثمار بصورة أفضل.',
+  'hp.cap.people.title':
+    'كوادرك',
+  'hp.cap.people.body':
+    'قادرون على تحقيق المزيد بالدعم المناسب.',
+  'hp.cap.future.title':
+    'مستقبلك',
+  'hp.cap.future.body':
+    'إمكانات جديدة مبنية على أعمالك القائمة.',
+
+  'hp.platform.eyebrow':
+    'الذكاء الاصطناعي الخاص. إمكانات جديدة.',
+  'hp.platform.title':
+    'تخيّل ذكاءً يفهم أعمالك.',
+  'hp.platform.subtitle':
+    'لا أداة عامة أخرى، بل ذكاء اصطناعي خاص مصمم حول معرفتك وأولوياتك وأهدافك.',
+  'hp.platform.aria':
+    'مزايا الذكاء الاصطناعي الخاص',
+  'hp.platform.stepLabel': 'المرحلة {n}',
+  'hp.platform.viz.knowledge': 'معرفة المؤسسة',
+  'hp.platform.viz.llm': 'نموذج لغوي خاص',
+  'hp.platform.viz.agents': 'وكلاء الذكاء الاصطناعي',
+  'hp.platform.viz.outputs': 'مخرجات الأعمال',
+  'hp.platform.viz.perimeter': 'بيئة ذكاء اصطناعي خاضعة للتحكم',
+  'hp.platform.viz.approval': 'موافقة بشرية',
+  'hp.platform.1.title':
+    'متصل بأعمالك',
+  'hp.platform.1.body':
+    'يجمع معرفتك المصرّح بها وأنظمتك في مكان واحد.',
+  'hp.platform.2.title':
+    'خاص بالتصميم',
+  'hp.platform.2.body':
+    'ضوابط نشر ووصول مصممة وفق مؤسستك.',
+  'hp.platform.3.title':
+    'جاهز للتطور',
+  'hp.platform.3.body':
+    'أساس ينمو مع نمو أعمالك.',
+  'hp.platform.4.title':
+    'إلى جانب فريقك',
+  'hp.platform.4.body':
+    'يدعم فرقك ويساعد على كشف فرص جديدة.',
+  'hp.platform.oversight.title': 'الإشراف البشري',
+  'hp.platform.oversight.body':
+    'ابدأ صغيراً ووسّع عبر الفرق، مع بقاء التحكم بيد فريقك.',
+  'hp.platform.note':
+    'منصتنا مبنية داخلياً وليست طبقات فوق موردي ERP أو الذكاء الاصطناعي.',
+
+  'hp.deploy.eyebrow':
+    'تحكّم في الإمكانات',
+  'hp.deploy.title':
+    'ذكاء قوي. بشروطك أنت.',
+  'hp.deploy.subtitle':
+    'الذكاء الاصطناعي المؤسسي لا يعني التنازل عن التحكم. اختر بيئة خاصة تناسب بنيتك التحتية وأولوياتك الأمنية.',
+  'hp.deploy.aria': 'خيارات نشر الذكاء الاصطناعي الخاص',
+  'hp.deploy.spectrum.start': 'أسرع في البدء',
+  'hp.deploy.spectrum.end': 'أقصى عزل',
+  'hp.deploy.fit': 'الأنسب لـ',
+  'hp.deploy.opt.saudi.title': 'ذكاء اصطناعي خاص مستضاف في السعودية',
+  'hp.deploy.opt.saudi.body': 'ذكاء اصطناعي خاص يُنشر ضمن بيئات استضافة مناسبة داخل المملكة.',
+  'hp.deploy.opt.saudi.fit': 'المؤسسات التي تفضّل الاستضافة داخل المملكة.',
+  'hp.deploy.opt.saudi.imageAlt':
+    'مركز بيانات للذكاء الاصطناعي الخاص مستضاف في السعودية مع مسارات شبكة زرقاء ومؤشر المملكة',
+  'hp.deploy.opt.onprem.title': 'ذكاء اصطناعي داخل المؤسسة',
+  'hp.deploy.opt.onprem.body': 'انشر بنية الذكاء الاصطناعي الخاص داخل بيئة مؤسستك الخاصة.',
+  'hp.deploy.opt.onprem.fit': 'المؤسسات التي تتطلب تحكماً مباشراً بالبنية التحتية.',
+  'hp.deploy.opt.onprem.imageAlt':
+    'بنية خوادم للذكاء الاصطناعي الخاص داخل شبكة خاصة خاضعة للتحكم',
+  'hp.deploy.opt.cloud.title': 'سحابة خاصة',
+  'hp.deploy.opt.cloud.body':
+    'شغّل الذكاء الاصطناعي الخاص ضمن بيئة سحابية مخصصة مع ضوابط وصول مؤسسية قابلة للتهيئة.',
+  'hp.deploy.opt.cloud.fit': 'المؤسسات التي تبحث عن بنية تحتية خاصة مرنة.',
+  'hp.deploy.opt.cloud.imageAlt':
+    'بنية سحابة خاصة مع عقد حوسبة مترابطة واتصالات بيانات',
+  'hp.deploy.opt.air.title': 'ذكاء اصطناعي معزول',
+  'hp.deploy.opt.air.body':
+    'انشر الذكاء الاصطناعي في بيئة معزولة مصممة لتقييد الاتصال الخارجي.',
+  'hp.deploy.opt.air.fit': 'المؤسسات ذات متطلبات عزل الشبكة الصارمة.',
+  'hp.deploy.opt.air.imageAlt':
+    'بنية ذكاء اصطناعي خاص معزولة داخل حدود حماية واضحة',
+  'hp.deploy.control.1.title':
+    'التحكم',
+  'hp.deploy.control.1.body':
+    'اختر البيئة المناسبة للذكاء الاصطناعي لديك.',
+  'hp.deploy.control.2.title':
+    'الثقة',
+  'hp.deploy.control.2.body':
+    'حدّد من يصل إلى المعلومات وكيف تُراقَب القرارات.',
+  'hp.deploy.control.3.title':
+    'المرونة',
+  'hp.deploy.control.3.body':
+    'اختر ما يناسب مؤسستك.',
+  'hp.deploy.cta': 'ناقش نشر حلك',
+  'hp.deploy.viz.compute': 'حوسبة الذكاء الاصطناعي الخاص',
+  'hp.deploy.viz.llm': 'طبقة النموذج اللغوي الخاص',
+  'hp.deploy.viz.systems': 'أنظمة الأعمال',
+  'hp.deploy.viz.saudi.perimeter': 'نطاق استضافة سعودي',
+  'hp.deploy.viz.saudi.access': 'KSA',
+  'hp.deploy.viz.onprem.perimeter': 'نطاق المؤسسة',
+  'hp.deploy.viz.onprem.access': 'LAN',
+  'hp.deploy.viz.cloud.perimeter': 'سحابة خاصة مخصصة',
+  'hp.deploy.viz.cloud.access': 'VPC',
+  'hp.deploy.viz.air.perimeter': 'عزل كامل',
+  'hp.deploy.viz.air.access': 'OFF',
+
+  'hp.action.eyebrow':
+    'الذكاء الاصطناعي المؤسسي في العمل',
+  'hp.action.title':
+    'فكّر ما بعد الأتمتة. تخيّل ما هو قادم.',
+  'hp.action.subtitle':
+    'لكل مؤسسة عمليات بطيئة ومعلومات يصعب الوصول إليها وفرص مهملة. إليك طريقة أفضل للتعامل معها.',
+  'hp.action.aria':
+    'فرص الذكاء الاصطناعي المؤسسي',
+  'hp.action.learn': 'استكشف هذه القدرة',
+  'hp.action.knowledge.title':
+    'معرفة تعمل بجهد أكبر',
+  'hp.action.knowledge.summary':
+    'ساعد فرقك على إيجاد المعلومات بسرعة دون البحث بين المستندات والأنظمة.',
+  'hp.action.knowledge.p1':
+    'إجابات من معرفة معتمدة',
+  'hp.action.knowledge.p2':
+    'يعمل داخل بيئتك الخاصة',
+  'hp.action.knowledge.p3':
+    'الحالات الحساسة تُحال إلى فريقك',
+  'hp.action.documents.title':
+    'إمكانات جديدة عبر الفرق',
+  'hp.action.documents.summary':
+    'وسّع القدرات المفيدة لتشمل إدارات أخرى مع نموّك.',
+  'hp.action.documents.p1':
+    'ابدأ بفريق واحد',
+  'hp.action.documents.p2':
+    'وسّع إلى إدارات أخرى',
+  'hp.action.documents.p3':
+    'يبقى الإشراف بيد فريقك',
+  'hp.action.closing':
+    'السؤال الحقيقي ليس ما يستطيع الذكاء الاصطناعي فعله، بل ما تستطيع أعمالك فعله به.',
+  'hp.action.dashboard.title':
+    'قرارات بسياق أفضل',
+  'hp.action.dashboard.summary':
+    'اجعل معلومات الأعمال أسهل فهماً وأسرع اتخاذاً للإجراء.',
+  'hp.action.dashboard.p1':
+    'رؤى تشغيلية في مكان واحد',
+  'hp.action.dashboard.p2':
+    'إجابات من مصادر معتمدة',
+  'hp.action.dashboard.p3':
+    'توصيات لصنّاع القرار',
+  'hp.action.automation.title':
+    'عمليات بزخم أكبر',
+  'hp.action.automation.summary':
+    'ادعم العمليات الروتينية بأدوات ذكية مع بقاء التحكم بيد فريقك.',
+  'hp.action.automation.p1':
+    'خطوات روتينية يتولاها الوكلاء',
+  'hp.action.automation.p2':
+    'الموافقات تبقى لدى فريقك',
+  'hp.action.automation.p3':
+    'سجلات واضحة للعمليات',
+
+  'hp.industries.eyebrow':
+    'فرص القطاعات',
+  'hp.industries.title':
+    'قطاعات مختلفة. إمكانات استثنائية.',
+  'hp.industries.subtitle':
+    'لكل قطاع تحدياته الخاصة. ويكون الذكاء المؤسسي أقوى حين يُصمَّم حولها.',
+  'hp.industries.aria': 'القطاعات السعودية',
+  'hp.industries.visit': 'زيارة موقع {title}',
+  'hp.industries.cta': 'اعرف المزيد',
+  'hp.industries.construction.title': 'الإنشاءات والبنية التحتية',
+  'hp.industries.logistics.title':
+    'اللوجستيات وسلاسل الإمداد',
+  'hp.industries.healthcare.title':
+    'الرعاية الصحية وعلوم الحياة',
+  'hp.industries.manufacturing.title':
+    'التصنيع والعمليات الصناعية',
+  'hp.industries.retail.title': 'التجزئة والتجارة الإلكترونية',
+  'hp.industries.professional.title': 'المالية والخدمات المهنية',
+  'hp.industries.construction.apps':
+    'أدر معرفة المشاريع والمشتريات والعمليات المعقدة.',
+  'hp.industries.logistics.apps':
+    'حسّن تدفق المعلومات والتنسيق ووضوح الرؤية.',
+  'hp.industries.healthcare.apps':
+    'ذكاء اصطناعي خاضع للتحكم للمعرفة الإدارية والتوثيق.',
+  'hp.industries.manufacturing.apps':
+    'اربط المعرفة التشغيلية والعمليات ورؤى الأعمال.',
+  'hp.industries.retail.apps':
+    'اربط معرفة المنتجات والعملاء والموردين.',
+  'hp.industries.professional.apps':
+    'اجعل المستندات والتقارير ومعلومات الأعمال أسهل استخداماً.',
+  'hp.industries.closing':
+    'تحديات مختلفة، وفرصة واحدة مشتركة: طريق أذكى نحو المستقبل.',
+
+  'hp.vision2030.badge': 'رؤية السعودية 2030',
+  'hp.vision2030.titleBefore': 'مبنية لـ',
+  'hp.vision2030.titleAccent': 'رؤية السعودية 2030',
+  'hp.vision2030.subtitle':
+    'نساعد المؤسسات السعودية على تبنّي الذكاء الاصطناعي الخاص والوكلاء الأذكياء والأنظمة المتصلة بما يتوافق مع أهداف التحول الرقمي في المملكة.',
+  'hp.vision2030.cta': 'احجز استشارة مجانية',
+  'hp.vision2030.imageAlt':
+    'محترفون سعوديون أمام أفق الرياض، يمثلون التحول الرقمي لرؤية 2030',
+  'hp.vision2030.ksa': 'المملكة العربية السعودية',
+  'hp.vision2030.economy.title': 'اقتصاد مزدهر',
+  'hp.vision2030.economy.body':
+    'منصات ذكاء اصطناعي خاص ووكلاء وأتمتة تعزّز الإنتاجية والنمو.',
+  'hp.vision2030.society.title': 'مجتمع حيوي',
+  'hp.vision2030.society.body':
+    'ذكاء اصطناعي بالعربية والإنجليزية للمعرفة والقوى العاملة وتجارب العملاء.',
+  'hp.vision2030.nation.title': 'وطن طموح',
+  'hp.vision2030.nation.body':
+    'خيارات استضافة سعودية ومحلية ومعزولة لرقمنة مؤسسية آمنة.',
+
+  'hp.why.eyebrow':
+    'شريكك فيما هو قادم',
+  'hp.why.title': 'خبرة تقنية أسترالية. تسليم مركّز على السعودية.',
+  'hp.why.titleBefore': 'خبرة تقنية أسترالية.',
+  'hp.why.titleAccent': 'تسليم مركّز على السعودية.',
+  'hp.why.subtitle':
+    'تجمع جلف إيه آي سيستمز بين الخبرة الدولية والتركيز على الأعمال السعودية وكوادرها وأهدافها.',
+  'hp.why.cta': 'احجز استشارة',
+  'hp.why.imageAlt':
+    'محترفون سعوديون أمام أفق الرياض، يمثلون تسليم جلف إيه آي سيستمز للمؤسسات في المملكة',
+  'hp.why.brand': 'جلف إيه آي سيستمز · التسليم للمؤسسات السعودية',
+  'hp.why.location': 'الرياض، المملكة العربية السعودية',
+  'hp.why.ksa': 'المملكة العربية السعودية',
+  'hp.why.saudi.title':
+    'نهج يركّز على السعودية',
+  'hp.why.saudi.body':
+    'حلول مصممة وفق أولويات الأعمال المحلية.',
+  'hp.why.expertise.title':
+    'الخبرة التقنية',
+  'hp.why.expertise.body':
+    'خبرة في الذكاء الاصطناعي المؤسسي وتقنيات الأعمال.',
+  'hp.why.people.title':
+    'الإنسان في المحور',
+  'hp.why.people.body':
+    'ذكاء يدعم الفرق ويحفظ الحكم البشري.',
+  'hp.approach.eyebrow':
+    'رحلتك مع الذكاء الاصطناعي',
+  'hp.approach.closing':
+    'ابدأ بما يهم اليوم، وهيّئ المجال لما هو قادم.',
+
+  'hp.final.eyebrow':
+    'المستقبل أقرب مما تتصور',
+  'hp.final.title':
+    'ماذا لو استطاعت أعمالك أن تحقق أكثر مما تتخيل؟',
+  'hp.final.body':
+    'معرفتك وفريقك وطموحاتك، يدعمها ذكاء مصمم حول مؤسستك.',
+  'hp.final.closing':
+    'قد تبدأ ميزتك التالية بحوار.',
+  'hp.final.cta': 'احجز استشارة ذكاء اصطناعي للمؤسسات',
+  'hp.final.secondary': 'استكشف الذكاء الاصطناعي الخاص',
+  'hp.final.contact': 'أو تواصل معنا مباشرة',
+  'hp.final.whatsapp': 'واتساب',
+  'hp.final.email': 'البريد الإلكتروني',
+  'hp.final.location': 'الرياض، المملكة العربية السعودية',
+
   'hero.slide1.tab': 'شريك موثوق',
   'hero.slide1.line1': 'حلول ذكاء اصطناعي للمؤسسات',
   'hero.slide1.line2': 'للأعمال السعودية',
@@ -42,27 +356,36 @@ export const ar: TranslationDict = {
     'حلول ذكاء اصطناعي ووكلاء خاصون وERP وأتمتة للأعمال السعودية. حسّن عملياتك مع جلف إيه آي سيستمز.',
 
   // Proof strip — static value cards (not stats)
-  'proof.1.value': '100%',
-  'proof.1.label': 'تركيز على العميل',
-  'proof.2.value': '24/7',
-  'proof.2.label': 'توفر الذكاء الاصطناعي',
-  'proof.3.value': 'ذكاء اصطناعي + إنسان',
-  'proof.3.label': 'قرارات أفضل',
-  'proof.4.value': 'آمن',
-  'proof.4.label': 'جاهز للمؤسسات',
+  'proof.aria': 'نقاط قوة جلف إيه آي سيستمز',
+  'proof.1.value': 'خاص',
+  'proof.1.label': 'منصات ذكاء اصطناعي خاص',
+  'proof.2.value': 'خبير',
+  'proof.2.label': 'خبرة مؤسسية في الذكاء الاصطناعي',
+  'proof.3.value': 'مخصص',
+  'proof.3.label': 'تطوير ذكاء اصطناعي مخصص',
+  'proof.4.value': 'محكوم',
+  'proof.4.label': 'إشراف بشري مدمج',
 
   'aboutIntro.imageAlt': 'فريق جلف إيه آي سيستمز ومجموعة جلوبال إيه آي يتعاونون',
-  'aboutIntro.eyebrow': 'من نحن',
-  'aboutIntro.title': 'شركة ذكاء اصطناعي أسترالية تعمل في السعودية',
+  'aboutIntro.insetAlt': 'قادة جلف إيه آي سيستمز معاً في فعالية أعمال',
+  'aboutIntro.badge': 'مجموعة جلوبال إيه آي · أستراليا والسعودية',
+  'aboutIntro.eyebrow':
+    'من نحن',
+  'aboutIntro.title':
+    'نبني الفصل القادم من الذكاء الاصطناعي المؤسسي في المملكة العربية السعودية.',
   'aboutIntro.body':
-    'جلف إيه آي سيستمز جزء من مجموعة جلوبال إيه آي، شركة تقنية تأسست في أستراليا وتقدّم ذكاء اصطناعياً آمناً وأتمتة ذكية وبنية تحتية خاصة للذكاء الاصطناعي وحلول برمجيات المؤسسات للمنظمات في السعودية.',
+    'تجلب جلف إيه آي سيستمز خبرة مجموعة جلوبال إيه آي الأسترالية إلى المملكة، لمساعدة المؤسسات على تبنّي الذكاء الاصطناعي الخاص والذكاء المؤسسي.',
+  'aboutIntro.body2':
+    'نجمع بين الخبرة التقنية وفهم الأعمال لنبني حلولاً حول الأشخاص الذين يستخدمونها.',
+  'aboutIntro.closing':
+    'نساعد الأعمال السعودية على اكتشاف ما هو ممكن حين تلتقي معرفة المؤسسة بالذكاء.',
   'aboutIntro.value1.title': 'ذكاء اصطناعي آمن',
   'aboutIntro.value1.desc': 'خصوصية وتحكم منذ التصميم',
   'aboutIntro.value2.title': 'العربية والإنجليزية',
   'aboutIntro.value2.desc': 'تقديم مؤسسات ثنائي اللغة',
   'aboutIntro.value3.title': 'نجاح العملاء',
   'aboutIntro.value3.desc': 'شراكة ودعم طويل الأمد',
-  'aboutIntro.cta': 'اكتشف قصتنا',
+  'aboutIntro.cta': 'اكتشف شركتنا',
 
   'industries.title': 'حلول ذكاء اصطناعي لكل قطاع سعودي',
   'industries.subtitle':
@@ -117,26 +440,28 @@ export const ar: TranslationDict = {
   'services.ops.p3': 'أتمتة طلبات العروض',
   'services.ops.p4': 'فوترة إلكترونية للزكاة',
 
-  'approach.badge': 'انطلق وتوسّع',
-  'approach.title': 'ابدأ صغيراً. اربح بسرعة. توسّع بثقة.',
+  'approach.badge': 'منهجنا',
+  'approach.title':
+    'بداية أذكى. مستقبل أكبر.',
   'approach.subtitle':
-    'نموذجنا يعني أن ترى القيمة خلال 30 يوماً, وليس خلال 12 شهراً. أثبت أن الذكاء الاصطناعي ينجح لفريقك، ثم وسّع بوتيرتك.',
-  'approach.1.timing': 'الأسبوع 1 إلى 4',
-  'approach.1.title': 'تدريب الذكاء الاصطناعي',
+    'غالباً ما يبدأ التحول الحقيقي بتحدٍّ واحد في الأعمال، ومن هناك ينمو.',
+  'approach.1.timing': 'المرحلة 01',
+  'approach.1.title': 'اكتشف',
   'approach.1.description':
-    'مكاسب إنتاجية سريعة عبر مهارات عملية في الذكاء الاصطناعي، بما في ذلك Microsoft Copilot وChatGPT وهندسة التوجيه للعمل اليومي.',
-  'approach.2.timing': 'الأسبوع 4 إلى 8',
-  'approach.2.title': 'تعميق التبني',
+    'اكتشف أين يمكن للذكاء الاصطناعي المؤسسي أن يصنع فرقاً.',
+  'approach.2.timing': 'المرحلة 02',
+  'approach.2.title': 'صمّم',
   'approach.2.description':
-    'تتشكل العادات. تبدأ الفرق بمواجهة حدود («كوبايلوت لا يستطيع فعل X»)، وهنا يأتي دور وكلاء الذكاء الاصطناعي.',
-  'approach.3.timing': 'الشهر 3 إلى 6',
-  'approach.3.title': 'وكلاء ذكاء اصطناعي خاصون',
+    'صُغ نهجاً حول أولوياتك.',
+  'approach.3.timing': 'المرحلة 03',
+  'approach.3.title':
+    'أثبت',
   'approach.3.description':
-    'ننشر وكلاء واتساب واستخراج المستندات ووكلاء سير عمل مخصصة تعمل على مدار الساعة على بياناتكم.',
-  'approach.4.timing': 'الشهر 6+',
-  'approach.4.title': 'منصة عمليات كاملة',
+    'اختبر قيمة تطبيق مركّز.',
+  'approach.4.timing': 'المرحلة 04',
+  'approach.4.title': 'وسّع',
   'approach.4.description':
-    'ERP والمشتريات ومالية الزكاة: عملياتكم بالكامل على منصة واحدة مدعومة بالذكاء الاصطناعي ومصممة للأعمال السعودية.',
+    'ابنِ على ما ينجح مع تطور أعمالك.',
 
   'problem.title': 'التكلفة الحقيقية للاستمرار يدوياً',
   'problem.subtitle':
@@ -462,6 +787,7 @@ export const ar: TranslationDict = {
   'about.role.ops': 'مدير العمليات',
   'about.role.cro': 'رئيس علاقات العملاء',
   'about.role.aiConsultant': 'مستشار ذكاء اصطناعي',
+  'about.role.gm': 'المدير العام',
   'about.role.markets': 'الأسواق والتحول',
   'about.role.ml': 'الذكاء الاصطناعي وتعلم الآلة',
   'about.role.strategy': 'الاستراتيجية والأسواق',

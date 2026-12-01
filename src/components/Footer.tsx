@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
-import { industries, servicePages, services } from '../data/content'
+import { AGENTS_HUB_PATH } from '../data/agents'
+import { industries } from '../data/content'
+import { SOLUTIONS_HUB_PATH } from '../data/solutions'
 import { useLanguage } from '../i18n'
 import { Reveal } from './Reveal'
 
@@ -320,12 +322,12 @@ export function Footer() {
             </div>
 
             <div className="lg:col-span-2">
-              <FooterColumn title={t('footer.col.services')}>
-                {services.map((service) => (
-                  <FooterLink key={service.key} href={servicePages[service.key].path}>
-                    {t(`services.${service.key}.title`)}
-                  </FooterLink>
-                ))}
+              <FooterColumn title={t('footer.col.company')}>
+                <FooterLink href="/">{t('footer.nav.home')}</FooterLink>
+                <FooterLink href="/about">{t('nav.about')}</FooterLink>
+                <FooterLink href={SOLUTIONS_HUB_PATH}>{t('nav.solutions')}</FooterLink>
+                <FooterLink href={AGENTS_HUB_PATH}>{t('nav.agents')}</FooterLink>
+                <FooterLink href="/contact">{t('nav.contact')}</FooterLink>
               </FooterColumn>
             </div>
 

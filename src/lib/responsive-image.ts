@@ -3,7 +3,7 @@
 export type ResponsiveKind = 'hero' | 'gallery' | 'card' | 'banner'
 
 const WIDTHS: Record<ResponsiveKind, number[]> = {
-  hero: [640, 960, 1280, 1920],
+  hero: [640, 960, 1280, 1920, 2560],
   gallery: [400, 800, 1200],
   card: [480, 800, 1200],
   banner: [768, 1280, 1920],

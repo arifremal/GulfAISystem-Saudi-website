@@ -1,192 +1,202 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../i18n'
 import { OptimizedImage } from './OptimizedImage'
-import { Reveal } from './Reveal'
+import { ProofStrip } from './ProofStrip'
+import { useConsultation } from './home/useConsultation'
 
-const ConsultationModal = lazy(() =>
-  import('./ConsultationModal').then((m) => ({ default: m.ConsultationModal })),
-)
+const INTERVAL_MS = 4800
 
-const AUTO_INTERVAL_MS = 3000
-
-const slideMeta = [
-  { id: '1' as const, image: '/assets/hero-slide-1.png' },
-  { id: '2' as const, image: '/assets/hero-slide-2.png' },
-  { id: '3' as const, image: '/assets/hero-slide-3.png' },
-]
+const SLIDES = [
+  {
+    id: 'network',
+    photoClass: 'is-network',
+    image: '/assets/home-section/hero-private-enterprise.jpg',
+    primaryHref: '/private-ai-platform',
+  },
+  {
+    id: 'ops',
+    photoClass: 'is-ops',
+    image: '/assets/home-section/hero-data-control.jpg',
+    primaryHref: '#deployment',
+  },
+  {
+    id: 'people',
+    photoClass: 'is-people',
+    image: '/assets/home-section/hero-saudi-workforce.jpg',
+    primaryHref: '#approach',
+  },
+] as const
 
 export function Hero() {
   const { t } = useLanguage()
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
-  const [visible, setVisible] = useState(true)
-  const [consultOpen, setConsultOpen] = useState(false)
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
-
-  const heroSlides = useMemo(
-    () =>
-      slideMeta.map((meta) => ({
-        ...meta,
-        tab: t(`hero.slide${meta.id}.tab`),
-        headline: [t(`hero.slide${meta.id}.line1`), t(`hero.slide${meta.id}.line2`)],
-      })),
-    [t],
+  const consult = useConsultation()
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const reduceMotion = useRef(
+    typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
 
-  const slide = heroSlides[activeIndex]
+  useEffect(() => {
+    if (paused || reduceMotion.current) return
+    const id = window.setInterval(() => {
+      setIndex((i) => (i + 1) % SLIDES.length)
+    }, INTERVAL_MS)
+    return () => window.clearInterval(id)
+  }, [paused, index])
 
-  const goToSlide = useCallback((index: number) => {
-    setVisible(false)
-    window.setTimeout(() => {
-      setActiveIndex(index)
-      setVisible(true)
-    }, 350)
-  }, [])
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!stage || reduceMotion.current) return
 
-  const advanceSlide = useCallback(() => {
-    setVisible(false)
-    window.setTimeout(() => {
-      setActiveIndex((prev) => (prev + 1) % slideMeta.length)
-      setVisible(true)
-    }, 350)
-  }, [])
+    const onMove = (event: PointerEvent) => {
+      const rect = stage.getBoundingClientRect()
+      const px = ((event.clientX - rect.left) / rect.width - 0.5) * 24
+      const py = ((event.clientY - rect.top) / rect.height - 0.5) * 16
+      stage.style.setProperty('--hp-px', px.toFixed(2))
+      stage.style.setProperty('--hp-py', py.toFixed(2))
+    }
 
-  const startAutoPlay = useCallback(() => {
-    if (intervalRef.current) clearInterval(intervalRef.current)
-    intervalRef.current = setInterval(advanceSlide, AUTO_INTERVAL_MS)
-  }, [advanceSlide])
+    const onLeave = () => {
+      stage.style.setProperty('--hp-px', '0')
+      stage.style.setProperty('--hp-py', '0')
+    }
 
-  const stopAutoPlay = useCallback(() => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current)
-      intervalRef.current = null
+    stage.addEventListener('pointermove', onMove)
+    stage.addEventListener('pointerleave', onLeave)
+    return () => {
+      stage.removeEventListener('pointermove', onMove)
+      stage.removeEventListener('pointerleave', onLeave)
     }
   }, [])
 
-  useEffect(() => {
-    if (!isPaused) startAutoPlay()
-    else stopAutoPlay()
-    return stopAutoPlay
-  }, [isPaused, startAutoPlay, stopAutoPlay])
-
-  const handleTabClick = (index: number) => {
-    if (index === activeIndex) return
-    goToSlide(index)
-    stopAutoPlay()
-    startAutoPlay()
-  }
-
-  const openConsultation = () => setConsultOpen(true)
+  const slide = SLIDES[index]
+  const liveLabel = t(`hero.slide.${slide.id}.live`)
 
   return (
-    <section
-      className="relative min-h-[92vh] overflow-hidden"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
-      {heroSlides.map((s, i) => (
-        <div
-          key={s.id}
-          className={`absolute inset-0 transition-opacity duration-700 ${
-            i === activeIndex && visible ? 'opacity-100' : 'opacity-0'
-          }`}
-          aria-hidden={i !== activeIndex}
-        >
-          <OptimizedImage
-            src={s.image}
-            alt=""
-            kind="hero"
-            width={1920}
-            height={1080}
-            className="h-full w-full object-cover object-center"
-            fetchPriority={i === 0 ? 'high' : 'low'}
-            loading={i === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-          />
-        </div>
-      ))}
-
-      <div className="absolute inset-0 bg-gradient-to-r from-[#020b1d]/55 via-[#0a1f4d]/25 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#020b1d]/50 via-transparent to-[#020b1d]/15" />
-      {/* Blue light wash — keeps photo visible with a cool glow */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse 70% 55% at 70% 45%, rgba(20,71,230,0.28) 0%, rgba(56,189,248,0.10) 35%, transparent 70%), radial-gradient(ellipse 45% 40% at 15% 60%, rgba(20,71,230,0.18) 0%, transparent 65%)',
+    <>
+      <section
+        className={`gh-hero${paused ? ' is-paused' : ''}`}
+        aria-roledescription="carousel"
+        aria-label={t('hero.carousel.aria')}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocusCapture={() => setPaused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setPaused(false)
+          }
         }}
-      />
-      <div className="pointer-events-none absolute -end-16 top-1/4 h-[28rem] w-[28rem] rounded-full bg-[#1447E6]/25 blur-3xl" />
-      <div className="pointer-events-none absolute start-1/3 bottom-0 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-[#38bdf8]/15 blur-3xl" />
+      >
+        <div className="gh-hero-stage" ref={stageRef}>
+          {SLIDES.map((item, i) => (
+            <OptimizedImage
+              key={item.id}
+              src={item.image}
+              alt=""
+              kind="hero"
+              sizes="100vw"
+              width={1920}
+              height={1080}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchPriority={i === 0 ? 'high' : 'low'}
+              className={`gh-hero-photo ${item.photoClass}${i === index ? ' is-on' : ''}`}
+              aria-hidden={i !== index}
+            />
+          ))}
 
-      <div className="relative mx-auto flex min-h-[92vh] max-w-7xl flex-col justify-center px-6 pb-28 pt-28 lg:px-8">
-        <Reveal immediate className="max-w-3xl">
-          <div
-            className={`transition-all duration-500 ${
-              visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-            }`}
-          >
-            <h1 className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
-              {slide.headline.map((line, i) => (
-                <span key={`${slide.id}-${i}`} className="block">
-                  {line}
+          <div className="gh-hero-veil" aria-hidden="true" />
+
+          <div className="gh-hero-swell" aria-hidden="true">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+              <path d="M0,78 C240,118 480,28 720,62 C960,96 1200,36 1440,72 L1440,120 L0,120 Z" />
+            </svg>
+          </div>
+        </div>
+
+        <div className="section-shell gh-hero-copy">
+          <div className="gh-hero-copy-inner">
+            <p className="gx-live gx-live-on-light">
+              <span className="gx-live-dot" aria-hidden="true" />
+              {liveLabel}
+            </p>
+
+            <h1 className="gh-hero-title" aria-live="polite">
+              {SLIDES.map((item, i) => (
+                <span
+                  key={item.id}
+                  className={i === index ? 'is-on' : undefined}
+                  aria-hidden={i !== index}
+                >
+                  <em>{t(`hero.slide.${item.id}.title.1`)}</em>
+                  <em>{t(`hero.slide.${item.id}.title.2`)}</em>
                 </span>
               ))}
             </h1>
 
-            <div className="mt-10 flex items-center gap-3">
-              <button type="button" onClick={openConsultation} className="btn-cta sm:text-base">
-                {t('hero.cta')}
-              </button>
-              <button
-                type="button"
-                onClick={openConsultation}
-                className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[color:var(--cta)] text-white shadow-[0_8px_22px_-10px_rgba(20,71,230,0.55)] transition hover:bg-[color:var(--cta-hover)]"
-                aria-label={t('hero.aria.book')}
-              >
-                <ArrowUpRight className="h-5 w-5" />
+            <p className="gh-hero-lead" aria-live="polite">
+              {t(`hero.slide.${slide.id}.lead`)}
+            </p>
+
+            <div className="gh-hero-actions">
+              <a href={slide.primaryHref} className="btn-cta sm:text-base">
+                {t(`hero.slide.${slide.id}.ctaPrimary`)}
+              </a>
+              <button type="button" className="gh-hero-secondary" onClick={consult.open}>
+                {t(`hero.slide.${slide.id}.ctaSecondary`)}
               </button>
             </div>
+
+            <div
+              className="gh-hero-tabs"
+              role="tablist"
+              aria-label={t('hero.carousel.tabs')}
+            >
+              {SLIDES.map((item, i) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === index}
+                  className={`gh-hero-tab${i === index ? ' is-on' : ''}`}
+                  onClick={() => setIndex(i)}
+                >
+                  {t(`hero.slide.${item.id}.tab`)}
+                  <i className="gh-hero-tab-bar" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
           </div>
-        </Reveal>
-
-        <div className="absolute end-6 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-2 lg:flex">
-          <div className="h-24 w-px bg-white/25" />
-          <div
-            className="w-px bg-[#1447E6] transition-all duration-500"
-            style={{ height: `${((activeIndex + 1) / heroSlides.length) * 96}px` }}
-          />
         </div>
-      </div>
 
-      <div className="absolute inset-x-0 bottom-0 z-10 border-t border-white/10 bg-[#020b1d]/40 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl">
-          {heroSlides.map((s, index) => {
-            const isActive = index === activeIndex
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => handleTabClick(index)}
-                className={`flex-1 px-4 py-5 text-center text-xs font-semibold tracking-[0.18em] transition sm:px-6 sm:text-sm ${
-                  isActive
-                    ? 'bg-white text-[#020b1d]'
-                    : 'text-white/75 hover:bg-white/10 hover:text-white'
-                } ${index === 0 && isActive ? 'rounded-te-2xl' : ''}`}
-              >
-                {s.tab}
-              </button>
-            )
-          })}
+        <div className="gx-wave" aria-hidden="true">
+          <svg
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            className="gx-wave-layer gx-wave-slow"
+          >
+            <path
+              d="M0,70 C220,120 480,10 720,54 C980,98 1220,18 1440,62 L1440,120 L0,120 Z"
+              fill="rgba(56, 189, 248, 0.22)"
+            />
+          </svg>
+          <svg
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            className="gx-wave-layer gx-wave-fast"
+          >
+            <path
+              d="M0,44 C260,4 520,102 720,58 C940,16 1180,92 1440,40 L1440,120 L0,120 Z"
+              fill="#ffffff"
+            />
+          </svg>
         </div>
-      </div>
 
-      {consultOpen ? (
-        <Suspense fallback={null}>
-          <ConsultationModal open={consultOpen} onClose={() => setConsultOpen(false)} />
-        </Suspense>
-      ) : null}
-    </section>
+        {consult.modal}
+      </section>
+
+      <ProofStrip />
+    </>
   )
 }

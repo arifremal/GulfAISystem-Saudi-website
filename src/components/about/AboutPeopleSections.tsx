@@ -12,7 +12,7 @@ const ABOUT_FOUNDERS: AboutPerson[] = [
   { name: 'Damien Hill', roleKey: 'about.role.ceo', image: '/assets/damien.webp' },
   { name: 'Ali Shahroz', roleKey: 'about.role.ops', image: '/assets/ali.webp' },
   { name: 'Jarrod Freer', roleKey: 'about.role.cro', image: '/assets/jarrod.png' },
-  { name: 'Sundas Shuja', roleKey: 'about.role.aiConsultant', image: '/assets/sundas.webp' },
+  { name: 'Sundas Shuja', roleKey: 'about.role.gm', image: '/assets/sundas.webp' },
 ]
 
 const ABOUT_ADVISORS: AboutPerson[] = [

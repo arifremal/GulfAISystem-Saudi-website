@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Generates WebP (+ optional AVIF) responsive variants without replacing originals.
  * Run: node scripts/optimize-images.mjs
  */
@@ -12,7 +12,7 @@ const root = path.resolve(__dirname, '..')
 const publicDir = path.join(root, 'public')
 
 const WIDTHS = {
-  hero: [640, 960, 1280, 1920],
+  hero: [640, 960, 1280, 1920, 2560],
   gallery: [400, 800, 1200],
   card: [480, 800, 1200],
   banner: [768, 1280, 1920],
@@ -20,6 +20,19 @@ const WIDTHS = {
 
 /** @type {{ src: string, kind: keyof typeof WIDTHS, maxWidth?: number }[]} */
 const JOBS = [
+  { src: 'assets/home-hero/hero-background.jpg', kind: 'hero' },
+  { src: 'assets/platform/models/pulse.png', kind: 'card' },
+  { src: 'assets/platform/models/johana.png', kind: 'card' },
+  { src: 'assets/platform/models/orion.png', kind: 'card' },
+  { src: 'assets/platform/models/atlas.png', kind: 'card' },
+  { src: 'assets/platform/models/athena.png', kind: 'card' },
+  { src: 'assets/platform/models/titan.png', kind: 'card' },
+  { src: 'assets/platform/models/aurora.png', kind: 'card' },
+  { src: 'assets/platform/models/hyperion.png', kind: 'card' },
+  { src: 'assets/platform/models/astra.png', kind: 'card' },
+  { src: 'assets/home-section/hero-private-enterprise.jpg', kind: 'hero' },
+  { src: 'assets/home-section/hero-data-control.jpg', kind: 'hero' },
+  { src: 'assets/home-section/hero-saudi-workforce.jpg', kind: 'hero' },
   { src: 'assets/hero-slide-1.png', kind: 'hero' },
   { src: 'assets/hero-slide-2.png', kind: 'hero' },
   { src: 'assets/hero-slide-3.png', kind: 'hero' },
@@ -147,3 +160,4 @@ main().catch((err) => {
   console.error(err)
   process.exit(1)
 })
+
